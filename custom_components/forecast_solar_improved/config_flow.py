@@ -59,6 +59,7 @@ class ForecastSolarFlowHandler(ConfigFlow, domain=DOMAIN):
                     CONF_AZIMUTH: user_input[CONF_AZIMUTH],
                     CONF_DECLINATION: user_input[CONF_DECLINATION],
                     CONF_MODULES_POWER: user_input[CONF_MODULES_POWER],
+                    CONF_HORIZON: user_input.get(CONF_HORIZON, ""),
                 },
             )
 
@@ -84,6 +85,7 @@ class ForecastSolarFlowHandler(ConfigFlow, domain=DOMAIN):
                     vol.Required(CONF_MODULES_POWER): vol.All(
                         vol.Coerce(int), vol.Range(min=1)
                     ),
+                    vol.Optional(CONF_HORIZON, default=""): str,
                 }
             ),
         )
